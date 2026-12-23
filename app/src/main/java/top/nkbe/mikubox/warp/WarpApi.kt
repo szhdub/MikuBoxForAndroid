@@ -156,7 +156,7 @@ object WarpApi {
             throw IOException("注册响应缺少必要字段：$json")
         }
 
-        val reserved = WarpCrypto.base64Decode(WarpJson.string(WarpJson.obj(config, "client_id")))
+        val reserved = WarpCrypto.base64Decode(WarpJson.string(config, "client_id"))
             .takeIf { it.size == 3 } ?: WarpCrypto.randomReserved()
         val hostAndPort = WarpJson.string(endpoint, "host")
         val host = hostAndPort.substringBeforeLast(':')

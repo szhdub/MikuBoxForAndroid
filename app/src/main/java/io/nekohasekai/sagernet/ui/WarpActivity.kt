@@ -9,9 +9,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.nekohasekai.sagernet.R
-import io.nekohasekai.sagernet.ktx.onMainDispatcher
 import io.nekohasekai.sagernet.ktx.readableMessage
 import io.nekohasekai.sagernet.ktx.runOnDefaultDispatcher
+import io.nekohasekai.sagernet.ktx.runOnMainDispatcher
 import top.nkbe.mikubox.ui.component.setMikuContent
 import top.nkbe.mikubox.ui.page.tools.WarpScreen
 import top.nkbe.mikubox.ui.page.tools.WarpUiState
@@ -62,10 +62,10 @@ class WarpActivity : ThemedActivity() {
         runOnDefaultDispatcher {
             val result = runCatching {
                 WarpApi.generateIdentity { line ->
-                    onMainDispatcher { uiState = uiState.copy(logText = uiState.logText + line + "\n") }
+                    runOnMainDispatcher { uiState = uiState.copy(logText = uiState.logText + line + "\n") }
                 }
             }
-            onMainDispatcher {
+            runOnMainDispatcher {
                 result.onSuccess { identity ->
                     uiState = uiState.copy(isGenerating = false, configText = identity.toWireGuardConfig())
                 }.onFailure { err ->
@@ -98,17 +98,17 @@ class WarpActivity : ThemedActivity() {
                     ipList = ipList,
                     ports = ports,
                     onLog = { line ->
-                        onMainDispatcher { uiState = uiState.copy(progressText = line) }
+                        runOnMainDispatcher { uiState = uiState.copy(progressText = line) }
                     },
                     onProgress = { tested, total, found ->
-                        onMainDispatcher {
+                        runOnMainDispatcher {
                             uiState = uiState.copy(
                                 progressText = getString(R.string.warp_progress, tested, total, found),
                             )
                         }
                     },
                     onFound = { endpoint ->
-                        onMainDispatcher {
+                        runOnMainDispatcher {
                             uiState = uiState.copy(endpoints = (uiState.endpoints + endpoint).sortedWith(
                                 compareBy<top.nkbe.mikubox.warp.WarpEndpoint> { it.lossPercent }.thenBy { it.latencyMs }
                             ))
@@ -116,7 +116,7 @@ class WarpActivity : ThemedActivity() {
                     },
                 )
             }
-            onMainDispatcher {
+            runOnMainDispatcher {
                 uiState = uiState.copy(isFinding = false)
                 result.onFailure { err ->
                     uiState = uiState.copy(errorMessage = err.readableMessage)

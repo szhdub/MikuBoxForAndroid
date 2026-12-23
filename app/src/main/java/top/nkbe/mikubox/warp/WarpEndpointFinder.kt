@@ -186,7 +186,7 @@ object WarpEndpointFinder {
                         socket.send(DatagramPacket(junk, junk.size, address, target.port))
                     }
                 }
-                socket.send(DatagramPacket(initiation, initiation.size, address, target.port))
+                socket.send(DatagramPacket(initiation.packet, initiation.packet.size, address, target.port))
                 val buffer = ByteArray(256)
                 val packet = DatagramPacket(buffer, buffer.size)
                 val maxDatagrams = if (junkMode) 8 else 3
