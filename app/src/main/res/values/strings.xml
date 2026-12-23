@@ -475,6 +475,27 @@
     <string name="tools_network">Network</string>
     <string name="mtu" translatable="false">MTU</string>
 
+    <string name="warp_tool_title">WARP Toolkit</string>
+    <string name="warp_tool_summary">Generate a WARP identity and find working endpoints</string>
+    <string name="warp_tab_identity">Identity</string>
+    <string name="warp_tab_finder">Endpoints</string>
+    <string name="warp_generate">Generate WARP identity</string>
+    <string name="warp_generating">Registering with Cloudflare…</string>
+    <string name="warp_identity_hint">Generates a local Curve25519 key pair and registers it with Cloudflare. The private key stays on this page.</string>
+    <string name="warp_config_title">WireGuard configuration</string>
+    <string name="warp_copy">Copy</string>
+    <string name="warp_copied">Copied to clipboard</string>
+    <string name="warp_ranges_label">IP ranges / addresses (one per line)</string>
+    <string name="warp_ports_label">Ports (comma separated)</string>
+    <string name="warp_find">Find endpoints</string>
+    <string name="warp_stop">Stop</string>
+    <string name="warp_finder_hint">Probes endpoints with WireGuard handshakes and keeps only mac1-verified responses.</string>
+    <string name="warp_results_title">Reachable endpoints</string>
+    <string name="warp_loss">Loss</string>
+    <string name="warp_empty">—</string>
+    <string name="warp_progress">Tested %1$d / %2$d, confirmed %3$d</string>
+    <string name="warp_invalid_input">Enter at least one IP range and one valid port.</string>
+
     <string name="backup">Backup</string>
     <string name="backup_groups_and_configurations">Groups and configurations</string>
     <string name="backup_rules">Routing rules</string>

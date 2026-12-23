@@ -427,6 +427,14 @@
             android:screenOrientation="portrait" />
 
         <activity
+            android:name="io.nekohasekai.sagernet.ui.WarpActivity"
+            android:configChanges="uiMode"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:parentActivityName="io.nekohasekai.sagernet.ui.MainActivity"
+            android:screenOrientation="portrait" />
+
+        <activity
             android:name="io.nekohasekai.sagernet.ui.SwitchActivity"
             android:configChanges="uiMode"
             android:excludeFromRecents="true"

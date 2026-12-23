@@ -59,6 +59,7 @@ import com.neko.ip.hostchecker.HostChecker
 import com.neko.speedtest.SpeedTestActivity
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.ui.StunActivity
+import io.nekohasekai.sagernet.ui.WarpActivity
 import top.nkbe.mikubox.ui.component.LocalMikuBottomDockDp
 import top.nkbe.mikubox.ui.component.MikuHeroGlassPill
 import top.nkbe.mikubox.ui.component.MikuSegmentedTabs
@@ -117,6 +118,12 @@ fun ToolsScreen(
                 summaryRes = R.string.stun_test_summary,
                 iconRes = R.drawable.ic_baseline_nat_24,
                 targetActivity = StunActivity::class.java,
+            ),
+            NetworkToolEntry(
+                titleRes = R.string.warp_tool_title,
+                summaryRes = R.string.warp_tool_summary,
+                iconRes = R.drawable.ic_baseline_security_24,
+                targetActivity = WarpActivity::class.java,
             ),
             NetworkToolEntry(
                 titleRes = R.string.hostname_finder,
