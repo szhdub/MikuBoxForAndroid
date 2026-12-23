@@ -162,7 +162,7 @@ fun WarpScreen(
                                             Spacer(Modifier.width(8.dp))
                                             Text(stringResource(R.string.warp_generating), fontWeight = FontWeight.Bold)
                                         } else {
-                                            Text(stringResource(R.string.warp_generate), fontWeight = FontWeight.Bold)
+                                            Text(stringResource(R.string.warp_generate_identity), fontWeight = FontWeight.Bold)
                                         }
                                     }
                                     if (state.logText.isNotBlank()) {

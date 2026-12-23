@@ -479,7 +479,7 @@
     <string name="warp_tool_summary">Generate a WARP identity and find working endpoints</string>
     <string name="warp_tab_identity">Identity</string>
     <string name="warp_tab_finder">Endpoints</string>
-    <string name="warp_generate">Generate WARP identity</string>
+    <string name="warp_generate_identity">Generate WARP identity</string>
     <string name="warp_generating">Registering with Cloudflare…</string>
     <string name="warp_identity_hint">Generates a local Curve25519 key pair and registers it with Cloudflare. The private key stays on this page.</string>
     <string name="warp_config_title">WireGuard configuration</string>
